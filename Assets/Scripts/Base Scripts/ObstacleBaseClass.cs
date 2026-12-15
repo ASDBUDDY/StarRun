@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using UnityEngine;
 
 public class ObstacleBaseClass : MonoBehaviour
@@ -21,10 +22,20 @@ public class ObstacleBaseClass : MonoBehaviour
         
     }
 
+
+
+
+    public void OnTriggerEnter2D(Collider2D collision) 
+    { 
+        if (collision.gameObject.layer == GameConstants.Layers.DESPAWN_LAYER)
+        {
+            ObstacleManager.Instance.DespawnObstacle(this);
+        }
+    }
     public enum ObstacleType
     {
         Ground,
         Flying,
-        Monster
+        //Monster
     }
 }

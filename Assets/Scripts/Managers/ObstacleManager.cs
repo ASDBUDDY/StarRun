@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class ObstacleManager : MonoBehaviour
@@ -5,13 +8,23 @@ public class ObstacleManager : MonoBehaviour
     #region Private Variables
 
     [SerializeField] ObstacleDataSO ObstacleDataReference;
+    [SerializeField] List<ObstacleBaseClass> SpawnedObjects;
+    private float spawnTimer;
+    [SerializeField] float SpawnTime;
+
     #endregion
 
     #region Public Variables
+    public ObjectPoolingClass ObstaclePool;
     public static ObstacleManager Instance;
     public Transform StartPoint;
     public Transform EndPoint;
+    public int SpawnAmount;
 
+    public Vector2 SpawnTimeRange;
+ 
+
+    public float ObstacleSpeed;
     #endregion
 
     #region Base Functions
@@ -27,13 +40,14 @@ public class ObstacleManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        InitialisePool();
+        SpawnTime = SpawnTimeRange.x;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        SpawnMechanism();
     }
     #endregion
 
@@ -41,6 +55,55 @@ public class ObstacleManager : MonoBehaviour
 
     public ObstacleData GetData(ObstacleBaseClass.ObstacleType obstacleType) => ObstacleDataReference?.GetObstacleData(obstacleType);
 
+    private void SpawnMechanism()
+    {
+
+        if (spawnTimer >= SpawnTime)
+        {
+            int ID = UnityEngine.Random.Range(0, (int)Enum.GetValues(typeof(ObstacleBaseClass.ObstacleType)).Cast<ObstacleBaseClass.ObstacleType>().Max()+1);
+
+            SpawnObstacle((ObstacleBaseClass.ObstacleType)ID);
+            spawnTimer = 0f;
+            SpawnTime = UnityEngine.Random.Range(SpawnTimeRange.x, SpawnTimeRange.y);
+        }
+        else
+            spawnTimer += TimeManager.Instance.DeltaTime;
+
+    }
+    private void SpawnObstacle(ObstacleBaseClass.ObstacleType type)
+    {
+        ObstacleBaseClass newObj = ObstaclePool.GetActiveObject((int)type).GetComponent<ObstacleBaseClass>();
+
+        if (newObj != null)
+        {
+            
+            ObstacleData ObjData = GetData(type);
+            newObj.transform.position = new Vector3(StartPoint.position.x,StartPoint.position.y +ObjData.SpawnHeight, StartPoint.position.z);
+            newObj.transform.rotation = Quaternion.identity;
+            newObj.gameObject.SetActive(true);
+
+            Rigidbody2D rb = newObj.gameObject.GetComponent<Rigidbody2D>();
+            rb.linearVelocity = Vector2.left * ObstacleSpeed;
+            SpawnedObjects.Add(newObj);
+
+
+        }
+    }
+
+    public void DespawnObstacle(ObstacleBaseClass obj)
+    {
+        obj.gameObject.SetActive(false);
+        SpawnedObjects.Remove(obj);
+    }
+    private void InitialisePool()
+    {
+        SpawnedObjects.Clear();
+
+        foreach (var obstacle in ObstacleDataReference.ObstacleDataList)
+        {
+            ObstaclePool.SetupObjectPool((int)obstacle.Type, obstacle.ObstaclePrefab, SpawnAmount);
+        }
+    }
 
 
     #endregion

@@ -15,9 +15,11 @@ MonoBehaviour:
   ObstacleDataList:
   - ObstacleName: Spikes
     Type: 0
+    ObstaclePrefab: {fileID: 4531655683296741297, guid: dc4c8eeb7919fe84a89d2cb421a1514f, type: 3}
     IsBounceable: 0
     SpawnHeight: 0
   - ObstacleName: Bullet
     Type: 1
+    ObstaclePrefab: {fileID: 3466599450030274244, guid: 84d73aae10a5256499176f168fb64b43, type: 3}
     IsBounceable: 0
     SpawnHeight: 5
