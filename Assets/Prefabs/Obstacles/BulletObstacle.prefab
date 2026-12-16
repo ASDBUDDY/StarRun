@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5590974820187369969}
   - component: {fileID: 9072577083514508063}
   - component: {fileID: 6244319211850140672}
+  - component: {fileID: 2609577460968540287}
   m_Layer: 9
   m_Name: BulletObstacle
   m_TagString: Untagged
@@ -181,3 +182,31 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &2609577460968540287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3466599450030274244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 763f9745df55ae84dae33463107dfa3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoolEventListener
+  eventChannel: {fileID: 11400000, guid: 1dd70188cf935ee46aed3533f761698a, type: 2}
+  onEventRaised:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5590974820187369969}
+        m_TargetAssemblyTypeName: BulletObstacleScript, Assembly-CSharp
+        m_MethodName: OnPauseCall
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2

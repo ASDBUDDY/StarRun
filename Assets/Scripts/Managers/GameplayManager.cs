@@ -11,10 +11,13 @@ public class GameplayManager : MonoBehaviour
 
     public static GameplayManager Instance;
 
+    public delegate void StateChange();
+    public static event StateChange OnGameOver;
     public bool IsGameRunning => CurrentState == GameState.Gameplay;
     
     
     public GameState CurrentState { get; private set; }
+    public GameState PrevState { get; private set; }
     #endregion
 
     #region Base Functions
@@ -61,6 +64,24 @@ public class GameplayManager : MonoBehaviour
     public void CallEndGame()
     {
         CurrentState = GameState.GameOver;
+        Debug.Log("Game Over");
+        OnGameOver();
+    }
+
+    public void OnPauseCall(bool pause)
+    {
+        pause = TimeManager.Instance.TimePaused;
+
+        if (pause)
+        {
+            PrevState = CurrentState;
+            CurrentState = GameState.Paused;
+        }
+        else
+        {
+            CurrentState = PrevState;
+        }
+
     }
     #endregion
     public enum GameState

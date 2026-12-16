@@ -47,7 +47,8 @@ public class ObstacleManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        SpawnMechanism();
+        if(GameplayManager.Instance.CurrentState == GameplayManager.GameState.Gameplay)
+            SpawnMechanism();
     }
     #endregion
 

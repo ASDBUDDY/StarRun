@@ -89,6 +89,20 @@ public class PlayerMainScript : MonoBehaviour
 
 
     }
+
+    public void OnPauseCall(bool flag = false)
+    {
+        flag = TimeManager.Instance.TimePaused;
+    }
+
+    public void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.gameObject.layer == GameConstants.Layers.OBSTACLE_LAYER)
+        {
+            GameplayManager.Instance.CallEndGame();
+        }
+    }
+
     #endregion
 
     #region Script Functions
