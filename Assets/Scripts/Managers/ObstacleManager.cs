@@ -72,11 +72,18 @@ public class ObstacleManager : MonoBehaviour
     }
     private void SpawnObstacle(ObstacleBaseClass.ObstacleType type)
     {
-        ObstacleBaseClass newObj = ObstaclePool.GetActiveObject((int)type).GetComponent<ObstacleBaseClass>();
+        var newObj = ObstaclePool.GetActiveObject((int)type);
 
+        
         if (newObj != null)
         {
-            
+            ObstacleBaseClass newObstacle = newObj.GetComponent<ObstacleBaseClass>();
+            if (newObstacle == null)
+            {
+                Debug.LogError("Obstacle Base Class Not Found!");
+                return;
+            }
+
             ObstacleData ObjData = GetData(type);
             newObj.transform.position = new Vector3(StartPoint.position.x,StartPoint.position.y +ObjData.SpawnHeight, StartPoint.position.z);
             newObj.transform.rotation = Quaternion.identity;
@@ -84,9 +91,15 @@ public class ObstacleManager : MonoBehaviour
 
             Rigidbody2D rb = newObj.gameObject.GetComponent<Rigidbody2D>();
             rb.linearVelocity = Vector2.left * ObstacleSpeed;
-            SpawnedObjects.Add(newObj);
+            SpawnedObjects.Add(newObstacle);
 
 
+        }
+        else
+        {
+            var ObstacleData = ObstacleDataReference.GetObstacleData(type);
+            ObstaclePool.SetupObjectPool((int)type, ObstacleData.ObstaclePrefab, SpawnAmount);
+            SpawnObstacle(type);
         }
     }
 

@@ -16,7 +16,7 @@ public class ObjectPoolingClass : MonoBehaviour
         bool flag = ObjectPool.ContainsKey(ID);
         for (int i = 0; i < Amount; i++)
         {
-            GameObject newObj = Instantiate(Object);
+            GameObject newObj = Instantiate(Object,this.transform);
             newObj.SetActive(false);
 
             objList.Add(newObj);

@@ -63,7 +63,7 @@ public class PlayerMainScript : MonoBehaviour
     #region Callback Functions
     public void OnJumpCalled(InputAction.CallbackContext context)
     {
-        if (TimeManager.Instance.TimePaused )
+        if (TimeManager.Instance.TimePaused || GameplayManager.Instance.CurrentState != GameplayManager.GameState.Gameplay)
         {
             return;
         }
@@ -78,7 +78,7 @@ public class PlayerMainScript : MonoBehaviour
 
         if (IsGrounded() && context.started && !hasJumped)
         {
-            Debug.Log("Starting Jump");
+            //Debug.Log("Starting Jump");
 
             hasJumped=!hasJumped;
             timeLastPressedJump = TimeManager.Instance.TimeInSeconds;
@@ -98,7 +98,7 @@ public class PlayerMainScript : MonoBehaviour
         {
             if (jumpTimer < jumpTime && hasJumped)
             {
-                Debug.Log($"continuing Jump");
+                //Debug.Log($"continuing Jump");
                 playerRb.linearVelocity = Vector2.up * jumpForce * 2;
                 jumpTimer += TimeManager.Instance.DeltaTime;
             }
@@ -124,7 +124,7 @@ public class PlayerMainScript : MonoBehaviour
 
     void ResetJump()
     {
-        Debug.Log("Stop Jump");
+        //Debug.Log("Stop Jump");
         timeLastPressedJump = Mathf.NegativeInfinity;
         jumpTimer = 0f;
         hasJumped = false;
