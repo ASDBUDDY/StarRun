@@ -590,7 +590,7 @@ MonoBehaviour:
   EndPoint: {fileID: 1200006977}
   SpawnAmount: 10
   SpawnTimeRange: {x: 1, y: 3}
-  ObstacleSpeed: 4
+  ObstacleSpeed: 6
 --- !u!4 &901623030
 Transform:
   m_ObjectHideFlags: 0
