@@ -16,12 +16,23 @@ public class PlayerMainScript : MonoBehaviour
     [SerializeField] bool hasJumped = false;
     float timeLastPressedJump = 0.0f;
     float jumpBufferInterval = 0.1f;
+
+    [Header("Crouch Variables")]
+
+    [SerializeField] bool isCrouching = false;
+    [SerializeField] bool hasCrouched = false;
+    float timeLastPressedCrouch = 0.0f;
+    float crouchBufferInterval = 0.1f;
+    float crouchYSize = 0.5f;
+    float crouchYPos = -0.2f;
+    float originalYSize = 1f;
+    float originalYPos = 0f;
     #endregion
 
     #region Public Variables
     [Header("Player Params")]
     public Rigidbody2D playerRb;
-
+    public BoxCollider2D playerCollider;
     [Header("Layer Checks")]
     public Transform GroundCheckPos;
     private Vector2 groundCheckSize = new Vector2(0.58f, 0.12f);
@@ -30,6 +41,11 @@ public class PlayerMainScript : MonoBehaviour
     #endregion
 
     #region MonoBehaviour Functions
+    private void Awake()
+    {
+        playerCollider = GetComponent<BoxCollider2D>();
+        playerRb = GetComponent<Rigidbody2D>();
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -61,6 +77,35 @@ public class PlayerMainScript : MonoBehaviour
     #endregion
 
     #region Callback Functions
+
+    public void OnCrouchCalled(InputAction.CallbackContext context)
+    {
+        if (TimeManager.Instance.TimePaused || GameplayManager.Instance.CurrentState != GameplayManager.GameState.Gameplay)
+        {
+            return;
+        }
+
+        if (context.canceled)
+        {
+            ResetCrouch();
+            timeLastPressedCrouch = Mathf.NegativeInfinity;
+            hasCrouched = false;
+            return;
+        }
+
+        if(context.started && !hasCrouched)
+        {
+            hasCrouched = true;
+            timeLastPressedCrouch = TimeManager.Instance.TimeInSeconds;
+            if (!isJumping)
+            {
+
+                PerformCrouch();
+            }
+        }
+
+
+    }
     public void OnJumpCalled(InputAction.CallbackContext context)
     {
         if (TimeManager.Instance.TimePaused || GameplayManager.Instance.CurrentState != GameplayManager.GameState.Gameplay)
@@ -72,6 +117,7 @@ public class PlayerMainScript : MonoBehaviour
         if (context.canceled)
         {
             ResetJump();
+           
             return;
         }
         
@@ -128,12 +174,25 @@ public class PlayerMainScript : MonoBehaviour
         {
            
                 isJumping=false;
+
+            if(hasCrouched && isCrouching != true)
+            {
+                PerformCrouch();
+            }
         }
     }
     void PerformJump()
     {
         isJumping = true;
         playerRb.linearVelocity = Vector2.up * jumpForce;
+        if(hasCrouched)
+            ResetCrouch();
+    }
+    void PerformCrouch()
+    {
+        isCrouching = true;
+        playerCollider.size = new Vector2(playerCollider.size.x, crouchYSize);
+        playerCollider.offset = new Vector2(playerCollider.offset.x, crouchYPos);
     }
 
     void ResetJump()
@@ -142,6 +201,13 @@ public class PlayerMainScript : MonoBehaviour
         timeLastPressedJump = Mathf.NegativeInfinity;
         jumpTimer = 0f;
         hasJumped = false;
+    }
+
+    void ResetCrouch()
+    {
+        isCrouching = false;
+        playerCollider.size = new Vector2(playerCollider.size.x, originalYSize);
+        playerCollider.offset = new Vector2(playerCollider.offset.x, originalYPos);
     }
     #endregion
 
