@@ -3477,6 +3477,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcfe5e1104f716b42a26b5c4e4938b3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameplayManager
+--- !u!1001 &2626264679060995331
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 60032269970497524, guid: 3bb2e3755fc74ff46b597faae2760e74, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.47
+      objectReference: {fileID: 0}
+    - target: {fileID: 60032269970497524, guid: 3bb2e3755fc74ff46b597faae2760e74, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 60032269970497524, guid: 3bb2e3755fc74ff46b597faae2760e74, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.72
+      objectReference: {fileID: 0}
+    - target: {fileID: 60032269970497524, guid: 3bb2e3755fc74ff46b597faae2760e74, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.27458367
+      objectReference: {fileID: 0}
+    - target: {fileID: 60032269970497524, guid: 3bb2e3755fc74ff46b597faae2760e74, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.65161633
+      objectReference: {fileID: 0}
+    - target: {fileID: 60032269970497524, guid: 3bb2e3755fc74ff46b597faae2760e74, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.27458367
+      objectReference: {fileID: 0}
+    - target: {fileID: 60032269970497524, guid: 3bb2e3755fc74ff46b597faae2760e74, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.65161633
+      objectReference: {fileID: 0}
+    - target: {fileID: 60032269970497524, guid: 3bb2e3755fc74ff46b597faae2760e74, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 134.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 60032269970497524, guid: 3bb2e3755fc74ff46b597faae2760e74, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 60032269970497524, guid: 3bb2e3755fc74ff46b597faae2760e74, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7953306285867264061, guid: 3bb2e3755fc74ff46b597faae2760e74, type: 3}
+      propertyPath: m_Name
+      value: Leaves
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3bb2e3755fc74ff46b597faae2760e74, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3488,3 +3545,4 @@ SceneRoots:
   - {fileID: 1833707731}
   - {fileID: 916999655}
   - {fileID: 1559498377}
+  - {fileID: 2626264679060995331}

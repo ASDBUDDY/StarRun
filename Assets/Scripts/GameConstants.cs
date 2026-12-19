@@ -11,6 +11,19 @@ public class GameConstants : MonoBehaviour
         public static int OBSTACLE_LAYER = 9;
     }
 
+    public static class SortingLayers
+    {
+        public static string DEFAULT_LAYER = "Default";
+        public static string BACKGROUND_LAYER = "Background";
+        public static string GAMEPLAY_LAYER = "Gameplay";
+        public static string FOREGROUND_LAYER = "Foreground";
+
+        public enum SortLayer
+        {
+            BACKGROUND, GAMEPLAY, FOREGROUND
+        };
+    }
+
 
     public static class PlayerPrefConstants
     {
@@ -36,4 +49,6 @@ public class GameConstants : MonoBehaviour
         public static string CHEST_ID = "ChestUnlock";
         
     }
+
+    
 }
