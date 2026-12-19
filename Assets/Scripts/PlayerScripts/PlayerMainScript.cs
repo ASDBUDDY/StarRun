@@ -30,9 +30,12 @@ public class PlayerMainScript : MonoBehaviour
     #endregion
 
     #region Public Variables
+
     [Header("Player Params")]
     public Rigidbody2D playerRb;
     public BoxCollider2D playerCollider;
+    public PlayerAnimatorScript playerAnimator;
+
     [Header("Layer Checks")]
     public Transform GroundCheckPos;
     private Vector2 groundCheckSize = new Vector2(0.58f, 0.12f);
@@ -46,20 +49,29 @@ public class PlayerMainScript : MonoBehaviour
         playerCollider = GetComponent<BoxCollider2D>();
         playerRb = GetComponent<Rigidbody2D>();
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void OnEnable()
     {
-        
+        GameplayManager.OnGameOver += OnGameEnd;
+        GameplayManager.OnGameStart += OnGameStart;
+    }
+    private void OnDisable()
+    {
+        GameplayManager.OnGameOver -= OnGameEnd;
+        GameplayManager.OnGameStart -= OnGameStart;
     }
 
     // Update is called once per frame
     void Update()
     {
-        CheckGround();
-        JumpHandling();
-        if(IsGrounded() && TimeManager.Instance.TimeInSeconds -timeLastPressedJump <= jumpBufferInterval)
+        if (GameplayManager.Instance.CurrentState == GameplayManager.GameState.Gameplay)
         {
-            PerformJump();
+            CheckGround();
+            JumpHandling();
+            if (IsGrounded() && TimeManager.Instance.TimeInSeconds - timeLastPressedJump <= jumpBufferInterval)
+            {
+                PerformJump();
+            }
+            playerAnimator.SetVelocityY(playerRb.linearVelocityY);
         }
     }
     #endregion
@@ -146,12 +158,24 @@ public class PlayerMainScript : MonoBehaviour
         if(collision.gameObject.layer == GameConstants.Layers.OBSTACLE_LAYER)
         {
             GameplayManager.Instance.CallEndGame();
+           
         }
     }
+
 
     #endregion
 
     #region Script Functions
+
+    void OnGameEnd()
+    {
+        playerAnimator.CallDeath();
+    }
+
+    void OnGameStart()
+    {
+        playerAnimator.CallStart();
+    }
     void JumpHandling()
     {
         if (isJumping)
@@ -174,8 +198,9 @@ public class PlayerMainScript : MonoBehaviour
         {
            
                 isJumping=false;
+            playerAnimator.SetJump(isJumping);
 
-            if(hasCrouched && isCrouching != true)
+            if (hasCrouched && isCrouching != true)
             {
                 PerformCrouch();
             }
@@ -185,7 +210,8 @@ public class PlayerMainScript : MonoBehaviour
     {
         isJumping = true;
         playerRb.linearVelocity = Vector2.up * jumpForce;
-        if(hasCrouched)
+        playerAnimator.SetJump(isJumping);
+        if (hasCrouched)
             ResetCrouch();
     }
     void PerformCrouch()
@@ -193,6 +219,8 @@ public class PlayerMainScript : MonoBehaviour
         isCrouching = true;
         playerCollider.size = new Vector2(playerCollider.size.x, crouchYSize);
         playerCollider.offset = new Vector2(playerCollider.offset.x, crouchYPos);
+        playerAnimator.SetCrouch(isCrouching);
+
     }
 
     void ResetJump()
@@ -208,6 +236,7 @@ public class PlayerMainScript : MonoBehaviour
         isCrouching = false;
         playerCollider.size = new Vector2(playerCollider.size.x, originalYSize);
         playerCollider.offset = new Vector2(playerCollider.offset.x, originalYPos);
+        playerAnimator.SetCrouch(isCrouching);
     }
     #endregion
 

@@ -13,6 +13,7 @@ public class GameplayManager : MonoBehaviour
 
     public delegate void StateChange();
     public static event StateChange OnGameOver;
+    public static event StateChange OnGameStart;
     public bool IsGameRunning => CurrentState == GameState.Gameplay;
     
     
@@ -45,6 +46,7 @@ public class GameplayManager : MonoBehaviour
             if (startTimer >= gameStartTime)
             {
                 CurrentState = GameState.Gameplay;
+                OnGameStart();
 
             }
             else
