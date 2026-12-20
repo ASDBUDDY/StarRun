@@ -86,7 +86,8 @@ public class ObstacleManager : MonoBehaviour
             }
 
             ObstacleData ObjData = GetData(type);
-            newObj.transform.position = new Vector3(StartPoint.position.x,StartPoint.position.y +ObjData.SpawnHeight, StartPoint.position.z);
+            float newSpawnHeight = UnityEngine.Random.Range(ObjData.SpawnHeight.x, ObjData.SpawnHeight.y);
+            newObj.transform.position = new Vector3(StartPoint.position.x,StartPoint.position.y +newSpawnHeight, StartPoint.position.z);
             newObj.transform.rotation = Quaternion.identity;
             newObj.gameObject.SetActive(true);
 

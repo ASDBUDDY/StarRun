@@ -5,7 +5,6 @@ public class ObstacleBaseClass : MonoBehaviour
 {
     public ObstacleType Type;
     public bool IsBounceable {  get; private set; }
-    public float SpawnHeight { get; private set; }
 
     Rigidbody2D rb;
     Vector2 prevVelocity;
@@ -32,7 +31,7 @@ public class ObstacleBaseClass : MonoBehaviour
     {
         ObstacleData newData = ObstacleManager.Instance.GetData(Type);
         IsBounceable = newData.IsBounceable;
-        SpawnHeight = newData.SpawnHeight;
+      
         
     }
     public void OnGameOver()
@@ -68,6 +67,7 @@ public class ObstacleBaseClass : MonoBehaviour
     {
         Ground,
         Flying,
+        Ledge,
         //Monster
     }
 }

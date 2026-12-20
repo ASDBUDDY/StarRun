@@ -30,6 +30,6 @@ public class ObstacleData
 
     public bool IsBounceable;
 
-    public float SpawnHeight;
+    public Vector2 SpawnHeight;
 
 };
