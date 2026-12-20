@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FoxPlayerAnim
+  m_Controller: {fileID: 9100000, guid: db4630918343bd148a47ada579fe2264, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 73a33b4ead0fb3a4bab3faefedf0acd0, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 55f671f08674e4745b5c0ca3ca0521ce, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 6ca777ffc6599aa41993b032b2b4fdb8, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8d3a0802feb15b7469b9caf72248d42a, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: bf0ce9a92bd59324192a290033f1428c, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 119f3892b06779b40a675142808f230b, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 8f8c8616d16f201449086141b0723483, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b4887e9a9ca1b0548b39a527c2047525, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: ea642bcc286e0b94f9bbd75d62889773, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 2b62b455c93c3654c92ddefda5b028d3, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 306bea0dfa977854781de2108c3b524e, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b4a93856feb8df34ea568a2985460219, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 124b591c62218464e81453a47c8c9fdf, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 03d19b9facc6fcb45a4dc3806fdb42d9, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 681e6df921cd5ee43b933f95c10916f1, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9f61a7156698e1246a28832dad3ffa3b, type: 2}
