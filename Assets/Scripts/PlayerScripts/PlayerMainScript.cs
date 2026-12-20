@@ -15,7 +15,10 @@ public class PlayerMainScript : MonoBehaviour
     [SerializeField] float jumpTime = 1f;
     [SerializeField] bool hasJumped = false;
     float timeLastPressedJump = 0.0f;
+    float timeLastOnGround =0.0f;
     float jumpBufferInterval = 0.1f;
+    float coyoteTime = 0.3f;
+    bool InAir { get { return this.transform.position.y>=-0.5f; } }
 
     [Header("Crouch Variables")]
 
@@ -67,7 +70,7 @@ public class PlayerMainScript : MonoBehaviour
         {
             CheckGround();
             JumpHandling();
-            if (IsGrounded() && TimeManager.Instance.TimeInSeconds - timeLastPressedJump <= jumpBufferInterval)
+            if ((IsGrounded() || (TimeManager.Instance.TimeInSeconds - timeLastOnGround <= coyoteTime && InAir)) && TimeManager.Instance.TimeInSeconds - timeLastPressedJump <= jumpBufferInterval )
             {
                 PerformJump();
             }
@@ -134,7 +137,7 @@ public class PlayerMainScript : MonoBehaviour
         }
         
 
-        if (IsGrounded() && context.started && !hasJumped)
+        if ((IsGrounded() || (TimeManager.Instance.TimeInSeconds - timeLastOnGround <= coyoteTime && InAir)) && context.started && !hasJumped)
         {
             //Debug.Log("Starting Jump");
 
@@ -196,7 +199,7 @@ public class PlayerMainScript : MonoBehaviour
     {
         if (IsGrounded())
         {
-           
+           timeLastOnGround = TimeManager.Instance.TimeInSeconds;
                 isJumping=false;
             playerAnimator.SetJump(isJumping);
 
