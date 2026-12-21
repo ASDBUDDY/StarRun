@@ -27,7 +27,7 @@ public class ObstacleData
 
     public ObstacleBaseClass.ObstacleType Type;
     public GameObject ObstaclePrefab;
-
+    public int Probability;
     public bool IsBounceable;
 
     public Vector2 SpawnHeight;

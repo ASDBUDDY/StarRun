@@ -16,20 +16,24 @@ MonoBehaviour:
   - ObstacleName: Spikes
     Type: 0
     ObstaclePrefab: {fileID: 4531655683296741297, guid: dc4c8eeb7919fe84a89d2cb421a1514f, type: 3}
+    Probability: 40
     IsBounceable: 0
     SpawnHeight: {x: 0, y: 0}
   - ObstacleName: Bee
     Type: 1
     ObstaclePrefab: {fileID: 3466599450030274244, guid: 84d73aae10a5256499176f168fb64b43, type: 3}
+    Probability: 50
     IsBounceable: 1
     SpawnHeight: {x: 0.8, y: 5}
   - ObstacleName: Ledge
     Type: 2
     ObstaclePrefab: {fileID: 4914809369767198955, guid: 7cbb0aa5a4d08f24cb47fc45eb90d216, type: 3}
+    Probability: 10
     IsBounceable: 0
     SpawnHeight: {x: 1, y: 3}
   - ObstacleName: Boar
     Type: 3
     ObstaclePrefab: {fileID: 4406800485687180071, guid: 4117d8a6e9ae18a4e8ae38c388f24dd9, type: 3}
+    Probability: 40
     IsBounceable: 1
     SpawnHeight: {x: 0, y: 0}

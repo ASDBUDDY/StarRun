@@ -11,6 +11,7 @@ public class ObstacleManager : MonoBehaviour
     [SerializeField] List<ObstacleBaseClass> SpawnedObjects;
     private float spawnTimer;
     [SerializeField] float SpawnTime;
+    private float totalChances =0f;
 
     #endregion
 
@@ -61,15 +62,32 @@ public class ObstacleManager : MonoBehaviour
 
         if (spawnTimer >= SpawnTime)
         {
-            int ID = UnityEngine.Random.Range(0, (int)Enum.GetValues(typeof(ObstacleBaseClass.ObstacleType)).Cast<ObstacleBaseClass.ObstacleType>().Max()+1);
+           
 
-            SpawnObstacle((ObstacleBaseClass.ObstacleType)ID);
+            SpawnObstacle(GetRandomSpawn());
             spawnTimer = 0f;
             SpawnTime = UnityEngine.Random.Range(SpawnTimeRange.x, SpawnTimeRange.y);
         }
         else
             spawnTimer += TimeManager.Instance.DeltaTime;
 
+    }
+    private ObstacleBaseClass.ObstacleType GetRandomSpawn()
+    {
+   
+        float diceRoll = UnityEngine.Random.Range(0f, 1f);
+        float cumulative = 0f;
+        foreach (var obstacle in ObstacleDataReference.ObstacleDataList)
+        {
+            cumulative += obstacle.Probability/totalChances;
+            if (diceRoll < cumulative)
+            {
+                return obstacle.Type;
+
+            }
+        }
+        Debug.Log("absolutely fucking nothing");
+        return ObstacleBaseClass.ObstacleType.Ground;
     }
     private void SpawnObstacle(ObstacleBaseClass.ObstacleType type)
     {
@@ -110,14 +128,19 @@ public class ObstacleManager : MonoBehaviour
         obj.gameObject.SetActive(false);
         SpawnedObjects.Remove(obj);
     }
+    
     private void InitialisePool()
     {
+        float probCheck = 0;
         SpawnedObjects.Clear();
 
         foreach (var obstacle in ObstacleDataReference.ObstacleDataList)
         {
             ObstaclePool.SetupObjectPool((int)obstacle.Type, obstacle.ObstaclePrefab, SpawnAmount);
+            probCheck += obstacle.Probability;
         }
+
+        totalChances = probCheck;
     }
 
 
