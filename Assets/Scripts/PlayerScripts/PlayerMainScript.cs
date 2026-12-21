@@ -160,6 +160,12 @@ public class PlayerMainScript : MonoBehaviour
     {
         if(collision.gameObject.layer == GameConstants.Layers.OBSTACLE_LAYER)
         {
+            var Obj = collision.gameObject.GetComponent<ObstacleBaseClass>();
+            if(Obj)
+            {
+                if (Obj.isDead)
+                    return;
+            }
             GameplayManager.Instance.CallEndGame();
            
         }

@@ -4,10 +4,16 @@ using UnityEngine;
 public class ObstacleBaseClass : MonoBehaviour
 {
     public ObstacleType Type;
+   
     public bool IsBounceable {  get; private set; }
+    public bool isDead {get; private set; }
 
     Rigidbody2D rb;
     Vector2 prevVelocity;
+    private Animator ObstacleAnimator;
+
+    private static string Dead = "IsDead";
+    private int die = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected void Start()
@@ -18,6 +24,8 @@ public class ObstacleBaseClass : MonoBehaviour
     private void OnEnable()
     {
         GameplayManager.OnGameOver += OnGameOver;
+        
+       
     }
     private void OnDisable()
     {
@@ -26,17 +34,22 @@ public class ObstacleBaseClass : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        ObstacleAnimator = GetComponentInChildren<Animator>();
+        die = Animator.StringToHash(Dead);
     }
     protected void InitializeObstacleData()
     {
         ObstacleData newData = ObstacleManager.Instance.GetData(Type);
         IsBounceable = newData.IsBounceable;
+        isDead = false;
       
         
     }
     public void OnGameOver()
     {
         rb.linearVelocity = Vector2.zero;
+        if(ObstacleAnimator)
+            ObstacleAnimator.enabled = false;
     }
 
     public void OnPauseCall(bool pause)
@@ -47,20 +60,37 @@ public class ObstacleBaseClass : MonoBehaviour
         {
             prevVelocity = rb.linearVelocity;
             rb.linearVelocity = Vector2.zero;
+            ObstacleAnimator.enabled=false;
 
         }
         else
         {
             rb.linearVelocity = prevVelocity;
+            ObstacleAnimator.enabled = true;
         }
     }
-
-
+    public void DestroyObstacle()
+    {
+        ObstacleManager.Instance.DespawnObstacle(this);
+        isDead = false;
+    }
+    public void OnBounced()
+    {
+       
+        if (IsBounceable)
+        {
+            isDead = true;
+            if (ObstacleAnimator)
+            {
+                ObstacleAnimator.SetTrigger(die);
+            }
+        }
+    }
     public void OnTriggerEnter2D(Collider2D collision) 
     { 
         if (collision.gameObject.layer == GameConstants.Layers.DESPAWN_LAYER)
         {
-            ObstacleManager.Instance.DespawnObstacle(this);
+            DestroyObstacle();
         }
     }
     public enum ObstacleType
@@ -68,6 +98,6 @@ public class ObstacleBaseClass : MonoBehaviour
         Ground,
         Flying,
         Ledge,
-        //Monster
+        Monster
     }
 }
