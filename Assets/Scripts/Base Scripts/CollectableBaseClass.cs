@@ -5,7 +5,7 @@ public class CollectableBaseClass : MonoBehaviour
     Rigidbody2D rb;
     Vector2 prevVelocity;
     private Animator coinAnimator;
-    private int pointWorth = 10;
+    private int pointWorth = 20;
 
     #region Base Functions
 
@@ -46,6 +46,7 @@ public class CollectableBaseClass : MonoBehaviour
     #region Call Functions
     public void OnCollect()
     {
+        PointsPopUpManager.Instance.SpawnPopUp(pointWorth.ToString(), this.transform.position);
         GameplayManager.Instance.UpdateBonusScore(pointWorth);
         CallDestroy();
     }

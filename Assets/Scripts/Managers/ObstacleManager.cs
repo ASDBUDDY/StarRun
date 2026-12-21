@@ -105,6 +105,11 @@ public class ObstacleManager : MonoBehaviour
 
             ObstacleData ObjData = GetData(type);
             float newSpawnHeight = UnityEngine.Random.Range(ObjData.SpawnHeight.x, ObjData.SpawnHeight.y);
+            if (type == ObstacleBaseClass.ObstacleType.Flying)
+            {
+                if (UnityEngine.Random.Range(0, 2) == 0)
+                    newSpawnHeight = ObjData.SpawnHeight.x;
+            }
             newObj.transform.position = new Vector3(StartPoint.position.x,StartPoint.position.y +newSpawnHeight, StartPoint.position.z);
             newObj.transform.rotation = Quaternion.identity;
             newObj.gameObject.SetActive(true);

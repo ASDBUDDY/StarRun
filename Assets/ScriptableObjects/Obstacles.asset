@@ -23,10 +23,10 @@ MonoBehaviour:
   - ObstacleName: Bee
     Type: 1
     ObstaclePrefab: {fileID: 3466599450030274244, guid: 84d73aae10a5256499176f168fb64b43, type: 3}
-    Probability: 50
+    Probability: 80
     PointsWorth: 50
     IsBounceable: 1
-    SpawnHeight: {x: 0.8, y: 5}
+    SpawnHeight: {x: 1, y: 5}
   - ObstacleName: Ledge
     Type: 2
     ObstaclePrefab: {fileID: 4914809369767198955, guid: 7cbb0aa5a4d08f24cb47fc45eb90d216, type: 3}

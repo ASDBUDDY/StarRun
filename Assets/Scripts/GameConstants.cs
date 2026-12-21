@@ -7,6 +7,7 @@ public class GameConstants : MonoBehaviour
     public static class Layers
     {
         public static int PLAYER_LAYER = 6;
+        public static int GROUND_LAYER = 7;
         public static int DESPAWN_LAYER = 8;
         public static int OBSTACLE_LAYER = 9;
         public static int COLLECTABLE_LAYER = 10;

@@ -85,6 +85,7 @@ public class ObstacleBaseClass : MonoBehaviour
             IsDead = true;
             if (ObstacleAnimator)
             {
+                PointsPopUpManager.Instance.SpawnPopUp(PointsWorth.ToString(), this.transform.position);
                 GameplayManager.Instance.UpdateBonusScore(PointsWorth);
                 ObstacleAnimator.SetTrigger(die);
             }
