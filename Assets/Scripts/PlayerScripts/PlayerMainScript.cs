@@ -163,7 +163,7 @@ public class PlayerMainScript : MonoBehaviour
             var Obj = collision.gameObject.GetComponent<ObstacleBaseClass>();
             if (Obj)
             {
-                if (Obj.isDead)
+                if (Obj.IsDead)
                     return;
             }
             GameplayManager.Instance.CallEndGame();
@@ -174,7 +174,7 @@ public class PlayerMainScript : MonoBehaviour
             var Obj = collision.gameObject.GetComponent<CollectableBaseClass>();
             if (Obj)
             {
-                Obj.CallDestroy();
+                Obj.OnCollect();
             }
         }
     }

@@ -5,6 +5,7 @@ public class CollectableBaseClass : MonoBehaviour
     Rigidbody2D rb;
     Vector2 prevVelocity;
     private Animator coinAnimator;
+    private int pointWorth = 10;
 
     #region Base Functions
 
@@ -24,17 +25,7 @@ public class CollectableBaseClass : MonoBehaviour
     {
         GameplayManager.OnGameOver -= OnGameOver;
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+   
     public void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.layer == GameConstants.Layers.DESPAWN_LAYER)
@@ -46,13 +37,18 @@ public class CollectableBaseClass : MonoBehaviour
 
     #region Script Functions
 
+   
     public void CallDestroy()
     {
         CoinSpawnManager.Instance.DespawnCollectable(this);
     }
     #endregion
     #region Call Functions
-
+    public void OnCollect()
+    {
+        GameplayManager.Instance.UpdateBonusScore(pointWorth);
+        CallDestroy();
+    }
     public void OnPauseCall(bool pause)
     {
         pause = TimeManager.Instance.TimePaused;

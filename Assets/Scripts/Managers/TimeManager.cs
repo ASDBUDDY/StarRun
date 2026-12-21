@@ -92,6 +92,7 @@ public class TimeManager : MonoBehaviour
 
     }
 
+    public float GetSeconds() => Mathf.Floor(ActiveTimer % 60f);
 
     private void CalculateOnScreenTime()
     {

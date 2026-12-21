@@ -8,7 +8,7 @@ public class ObstacleManager : MonoBehaviour
     #region Private Variables
 
     [SerializeField] ObstacleDataSO ObstacleDataReference;
-    [SerializeField] List<ObstacleBaseClass> SpawnedObjects;
+     List<ObstacleBaseClass> SpawnedObjects = new List<ObstacleBaseClass>();
     private float spawnTimer;
     [SerializeField] float SpawnTime;
     private float totalChances =0f;

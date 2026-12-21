@@ -6,7 +6,9 @@ public class ObstacleBaseClass : MonoBehaviour
     public ObstacleType Type;
    
     public bool IsBounceable {  get; private set; }
-    public bool isDead {get; private set; }
+    public bool IsDead {get; private set; }
+
+    public int PointsWorth { get; private set; }
 
     Rigidbody2D rb;
     Vector2 prevVelocity;
@@ -41,7 +43,8 @@ public class ObstacleBaseClass : MonoBehaviour
     {
         ObstacleData newData = ObstacleManager.Instance.GetData(Type);
         IsBounceable = newData.IsBounceable;
-        isDead = false;
+        IsDead = false;
+        PointsWorth = newData.PointsWorth;
       
         
     }
@@ -72,16 +75,17 @@ public class ObstacleBaseClass : MonoBehaviour
     public void DestroyObstacle()
     {
         ObstacleManager.Instance.DespawnObstacle(this);
-        isDead = false;
+        IsDead = false;
     }
     public void OnBounced()
     {
        
         if (IsBounceable)
         {
-            isDead = true;
+            IsDead = true;
             if (ObstacleAnimator)
             {
+                GameplayManager.Instance.UpdateBonusScore(PointsWorth);
                 ObstacleAnimator.SetTrigger(die);
             }
         }

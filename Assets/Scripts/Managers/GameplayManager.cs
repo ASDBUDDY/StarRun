@@ -5,6 +5,10 @@ public class GameplayManager : MonoBehaviour
     #region Private Variables
     float gameStartTime = 5f;
     float startTimer = 0f;
+    private float distanceScore = 0f;
+    private float bonusScore = 0f;
+    
+    
     #endregion
 
     #region Public Variables
@@ -14,6 +18,18 @@ public class GameplayManager : MonoBehaviour
     public delegate void StateChange();
     public static event StateChange OnGameOver;
     public static event StateChange OnGameStart;
+
+    public float FinalScore
+    {
+        get
+        {
+            return distanceScore + bonusScore;
+        }
+        private set
+        {
+
+        }
+    }
     public bool IsGameRunning => CurrentState == GameState.Gameplay;
     
     
@@ -52,11 +68,29 @@ public class GameplayManager : MonoBehaviour
             else
                 startTimer += TimeManager.Instance.DeltaTime;
         }
+        else if (CurrentState == GameState.Gameplay)
+        {
+            CalculateScore();
+        }
+        else
+        {
+
+        }
     }
     #endregion
 
     #region Class Functions
 
+    private void CalculateScore()
+    {
+        distanceScore = TimeManager.Instance.GetSeconds();
+        //Debug.Log($"New Score {(int)FinalScore}");
+    }
+
+    public void UpdateBonusScore(float score)
+    {
+        bonusScore += score;
+    }
     private void InitialiseGame()
     {
         CurrentState = GameState.Intialize;
