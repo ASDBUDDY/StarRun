@@ -23,7 +23,7 @@ public class GameplayManager : MonoBehaviour
     {
         get
         {
-            return distanceScore + bonusScore;
+            return distanceScore + bonusScore - gameStartTime;
         }
         private set
         {
@@ -84,6 +84,7 @@ public class GameplayManager : MonoBehaviour
     private void CalculateScore()
     {
         distanceScore = TimeManager.Instance.GetSeconds();
+        GamePlayUI.Instance.UpdateScoreDisplay((int)FinalScore);
         //Debug.Log($"New Score {(int)FinalScore}");
     }
 
