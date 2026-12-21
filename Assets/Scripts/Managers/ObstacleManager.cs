@@ -19,7 +19,7 @@ public class ObstacleManager : MonoBehaviour
     public ObjectPoolingClass ObstaclePool;
     public static ObstacleManager Instance;
     public Transform StartPoint;
-    public Transform EndPoint;
+  
     public int SpawnAmount;
 
     public Vector2 SpawnTimeRange;
@@ -86,7 +86,7 @@ public class ObstacleManager : MonoBehaviour
 
             }
         }
-        Debug.Log("absolutely fucking nothing");
+       
         return ObstacleBaseClass.ObstacleType.Ground;
     }
     private void SpawnObstacle(ObstacleBaseClass.ObstacleType type)

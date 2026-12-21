@@ -158,16 +158,24 @@ public class PlayerMainScript : MonoBehaviour
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.layer == GameConstants.Layers.OBSTACLE_LAYER)
+        if (collision.gameObject.layer == GameConstants.Layers.OBSTACLE_LAYER)
         {
             var Obj = collision.gameObject.GetComponent<ObstacleBaseClass>();
-            if(Obj)
+            if (Obj)
             {
                 if (Obj.isDead)
                     return;
             }
             GameplayManager.Instance.CallEndGame();
-           
+
+        }
+        else if (collision.gameObject.layer == GameConstants.Layers.COLLECTABLE_LAYER)
+        {
+            var Obj = collision.gameObject.GetComponent<CollectableBaseClass>();
+            if (Obj)
+            {
+                Obj.CallDestroy();
+            }
         }
     }
 
