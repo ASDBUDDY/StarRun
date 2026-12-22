@@ -32,7 +32,7 @@ public class GameConstants : MonoBehaviour
         public static string BGM_VOLUME = "BGMVolume";
         public static string INGAME_VOLUME = "IngameVolume";
         public static string UI_VOLUME = "UIVolume";
-        
+        public static string CHAR_SELECT = "CharSelect";
        
         public static string WALLET_CURRENCY = "WalletCurrency";
         public static string HEALTH_DATA = "Health_Value";

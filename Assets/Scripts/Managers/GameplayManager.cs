@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GameplayManager : MonoBehaviour
@@ -18,6 +19,23 @@ public class GameplayManager : MonoBehaviour
     public delegate void StateChange();
     public static event StateChange OnGameOver;
     public static event StateChange OnGameStart;
+    public PlayerMainScript PlayerReference;
+
+    [Header("Josh")]
+    public PlayerAnimatorScript JoshCharacter;
+    public GameObject JoshBG;
+
+    [Header("Shivali")]
+    public PlayerAnimatorScript ShivaliCharacter;
+    public GameObject ShivaliBG;
+
+    [Header("Yunise")]
+    public PlayerAnimatorScript YuniseCharacter;
+    public GameObject YuniseBG;
+
+    [Header("Lou")]
+    public PlayerAnimatorScript LouCharacter;
+    public GameObject LouBG;
 
     public float FinalScore
     {
@@ -80,7 +98,54 @@ public class GameplayManager : MonoBehaviour
     #endregion
 
     #region Class Functions
+    private void SetupCharacterOnSpawn()
+    {
+        int currentChar = PlayerPrefs.GetInt(GameConstants.PlayerPrefConstants.CHAR_SELECT, 0);
 
+        currentChar = (int)PlayerMainScript.PlayableCharacters.Lou;
+        JoshCharacter.gameObject.SetActive(false);
+        JoshBG.SetActive(false);
+        ShivaliCharacter.gameObject.SetActive(false);
+        ShivaliBG.SetActive(false);
+        YuniseCharacter.gameObject.SetActive(false);
+        YuniseBG.SetActive(false);
+        LouCharacter.gameObject.SetActive(false);
+        LouBG.SetActive(false);
+
+        switch (currentChar)
+        {
+            case ((int)PlayerMainScript.PlayableCharacters.Josh):
+
+                PlayerReference.playerAnimator = JoshCharacter;
+                JoshCharacter.gameObject.SetActive(true);
+                JoshBG.SetActive(true);
+
+                break;
+
+            case (int)PlayerMainScript.PlayableCharacters.Shivali:
+                PlayerReference.playerAnimator = ShivaliCharacter;
+                ShivaliCharacter.gameObject.SetActive(true);
+                ShivaliBG.SetActive(true);
+                break;
+
+            case (int)PlayerMainScript.PlayableCharacters.Yunise:
+                PlayerReference.playerAnimator = YuniseCharacter;
+                YuniseCharacter.gameObject.SetActive(true);
+                YuniseBG.SetActive(true);
+                break;
+
+            case (int)PlayerMainScript.PlayableCharacters.Lou:
+                PlayerReference.playerAnimator = LouCharacter;
+                LouCharacter.gameObject.SetActive(true);
+                LouBG.SetActive(true);
+                break;
+            default:
+                PlayerReference.playerAnimator = JoshCharacter;
+                JoshCharacter.gameObject.SetActive(true);
+                JoshBG.SetActive(true); break;
+
+        }
+    }
     private void CalculateScore()
     {
         distanceScore = TimeManager.Instance.GetSeconds();
@@ -96,6 +161,7 @@ public class GameplayManager : MonoBehaviour
     {
         CurrentState = GameState.Intialize;
         startTimer = 0f;
+        SetupCharacterOnSpawn();
     }
 
     public void CallEndGame()

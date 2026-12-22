@@ -265,4 +265,12 @@ public class PlayerMainScript : MonoBehaviour
     }
 
         #endregion
+
+    public enum PlayableCharacters
+    {
+        Josh,
+        Shivali,
+        Yunise,
+        Lou
+    }
 }
