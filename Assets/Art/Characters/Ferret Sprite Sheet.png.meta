@@ -1369,7 +1369,7 @@ TextureImporter:
         x: 33
         y: 31
         width: 28
-        height: 37
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1388,9 +1388,9 @@ TextureImporter:
       name: Ferret Sprite Sheet_48
       rect:
         serializedVersion: 2
-        x: 77
+        x: 104
         y: 63
-        width: 43
+        width: 16
         height: 10
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -1501,7 +1501,7 @@ TextureImporter:
         x: 1
         y: 31
         width: 28
-        height: 10
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1589,7 +1589,7 @@ TextureImporter:
         x: 161
         y: 31
         width: 28
-        height: 10
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1611,7 +1611,7 @@ TextureImporter:
         x: 193
         y: 31
         width: 28
-        height: 10
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1633,7 +1633,7 @@ TextureImporter:
         x: 225
         y: 31
         width: 28
-        height: 10
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1824,6 +1824,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Ferret Sprite Sheet_68
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 58
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77b5aa39d55f9ed4387f4c368c9b0062
+      internalID: -1409850383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ferret Sprite Sheet_69
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 58
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a59a0722ff4f68c499212d5a9bc1b8dc
+      internalID: -5812503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -1903,6 +1947,8 @@ TextureImporter:
       Ferret Sprite Sheet_65: -3358409625410458010
       Ferret Sprite Sheet_66: 8339316039836346795
       Ferret Sprite Sheet_67: 3265197359649964080
+      Ferret Sprite Sheet_68: -1409850383
+      Ferret Sprite Sheet_69: -5812503
       Ferret Sprite Sheet_7: 2730899065571692457
       Ferret Sprite Sheet_8: 8602143760589499653
       Ferret Sprite Sheet_9: 1868687451138330635

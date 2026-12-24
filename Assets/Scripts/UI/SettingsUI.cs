@@ -41,6 +41,6 @@ public class SettingsUI : MonoBehaviour
     public void OnClose()
     {
         animator.Play(ExitAnim);
-        MainMenuRef.OnStart();
+        
     }
 }

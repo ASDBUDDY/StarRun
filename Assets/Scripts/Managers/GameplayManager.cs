@@ -100,9 +100,10 @@ public class GameplayManager : MonoBehaviour
     #region Class Functions
     private void SetupCharacterOnSpawn()
     {
-        int currentChar = PlayerPrefs.GetInt(GameConstants.PlayerPrefConstants.CHAR_SELECT, 0);
+        
+            int currentChar = PlayerPrefs.GetInt(GameConstants.PlayerPrefConstants.CHAR_SELECT, 0);
+       
 
-        currentChar = (int)PlayerMainScript.PlayableCharacters.Lou;
         JoshCharacter.gameObject.SetActive(false);
         JoshBG.SetActive(false);
         ShivaliCharacter.gameObject.SetActive(false);
