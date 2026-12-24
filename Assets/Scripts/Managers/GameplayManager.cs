@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.Animations;
 using UnityEngine;
 
 public class GameplayManager : MonoBehaviour
@@ -8,6 +9,7 @@ public class GameplayManager : MonoBehaviour
     float startTimer = 0f;
     private float distanceScore = 0f;
     private float bonusScore = 0f;
+   
     
     
     #endregion
@@ -15,6 +17,7 @@ public class GameplayManager : MonoBehaviour
     #region Public Variables
 
     public static GameplayManager Instance;
+    public Animator PauseSpriteAnimator;
 
     public delegate void StateChange();
     public static event StateChange OnGameOver;
@@ -24,18 +27,22 @@ public class GameplayManager : MonoBehaviour
     [Header("Josh")]
     public PlayerAnimatorScript JoshCharacter;
     public GameObject JoshBG;
+    public AnimatorController JoshAnimatorUI;
 
     [Header("Shivali")]
     public PlayerAnimatorScript ShivaliCharacter;
     public GameObject ShivaliBG;
+    public AnimatorOverrideController ShivaliAnimatorUI;
 
     [Header("Yunise")]
     public PlayerAnimatorScript YuniseCharacter;
     public GameObject YuniseBG;
+    public AnimatorOverrideController YuniseAnimatorUI;
 
     [Header("Lou")]
     public PlayerAnimatorScript LouCharacter;
     public GameObject LouBG;
+    public AnimatorOverrideController LouAnimatorUI;
 
     public float FinalScore
     {
@@ -120,6 +127,7 @@ public class GameplayManager : MonoBehaviour
                 PlayerReference.playerAnimator = JoshCharacter;
                 JoshCharacter.gameObject.SetActive(true);
                 JoshBG.SetActive(true);
+                PauseSpriteAnimator.runtimeAnimatorController = JoshAnimatorUI;
 
                 break;
 
@@ -127,23 +135,28 @@ public class GameplayManager : MonoBehaviour
                 PlayerReference.playerAnimator = ShivaliCharacter;
                 ShivaliCharacter.gameObject.SetActive(true);
                 ShivaliBG.SetActive(true);
+                PauseSpriteAnimator.runtimeAnimatorController = ShivaliAnimatorUI;
                 break;
 
             case (int)PlayerMainScript.PlayableCharacters.Yunise:
                 PlayerReference.playerAnimator = YuniseCharacter;
                 YuniseCharacter.gameObject.SetActive(true);
                 YuniseBG.SetActive(true);
+                PauseSpriteAnimator.runtimeAnimatorController = YuniseAnimatorUI;
                 break;
 
             case (int)PlayerMainScript.PlayableCharacters.Lou:
                 PlayerReference.playerAnimator = LouCharacter;
                 LouCharacter.gameObject.SetActive(true);
                 LouBG.SetActive(true);
+                PauseSpriteAnimator.runtimeAnimatorController = LouAnimatorUI;
                 break;
             default:
                 PlayerReference.playerAnimator = JoshCharacter;
                 JoshCharacter.gameObject.SetActive(true);
+                PauseSpriteAnimator.runtimeAnimatorController = JoshAnimatorUI;
                 JoshBG.SetActive(true); break;
+
 
         }
     }

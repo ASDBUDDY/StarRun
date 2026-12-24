@@ -58,13 +58,15 @@ public class CollectableBaseClass : MonoBehaviour
         {
             prevVelocity = rb.linearVelocity;
             rb.linearVelocity = Vector2.zero;
-            coinAnimator.enabled = false;
+            if(coinAnimator != null)
+                coinAnimator.enabled = false;
 
         }
         else
         {
             rb.linearVelocity = prevVelocity;
-            coinAnimator.enabled = true;
+            if (coinAnimator != null)
+                coinAnimator.enabled = true;
         }
     }
     public void OnGameOver()

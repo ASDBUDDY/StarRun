@@ -154,6 +154,7 @@ public class PlayerMainScript : MonoBehaviour
     public void OnPauseCall(bool flag = false)
     {
         flag = TimeManager.Instance.TimePaused;
+        playerAnimator.PauseAnimator(flag);
     }
 
     public void OnTriggerEnter2D(Collider2D collision)

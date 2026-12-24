@@ -4,6 +4,7 @@ using UnityEngine;
 public class GamePlayUI : MonoBehaviour
 {
     public static GamePlayUI Instance;
+    public GameObject PausePanel;
 
     public TextMeshProUGUI ScoreDisplay;
 
@@ -17,22 +18,22 @@ public class GamePlayUI : MonoBehaviour
         }
 
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+   
 
     #endregion
 
     #region Class Functions
 
     public void UpdateScoreDisplay(int score) => ScoreDisplay.text = score.ToString();
+
+    public void OnPause()
+    {
+        if (GameplayManager.Instance.CurrentState == GameplayManager.GameState.Gameplay)
+        {
+            TimeManager.Instance.PauseGame(true);
+            PausePanel.SetActive(true);
+        }
+        
+    }
     #endregion
 }
