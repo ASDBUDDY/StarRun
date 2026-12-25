@@ -46,6 +46,7 @@ public class CollectableBaseClass : MonoBehaviour
     #region Call Functions
     public void OnCollect()
     {
+        GameplayManager.Instance.UpdateCoinsCollected();
         PointsPopUpManager.Instance.SpawnPopUp(pointWorth.ToString(), this.transform.position);
         GameplayManager.Instance.UpdateBonusScore(pointWorth);
         CallDestroy();

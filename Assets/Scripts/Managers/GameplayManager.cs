@@ -9,6 +9,7 @@ public class GameplayManager : MonoBehaviour
     float startTimer = 0f;
     private float distanceScore = 0f;
     private float bonusScore = 0f;
+    private StatsManager StatManager;
    
     
     
@@ -18,6 +19,7 @@ public class GameplayManager : MonoBehaviour
 
     public static GameplayManager Instance;
     public Animator PauseSpriteAnimator;
+    public GameObject GameOverPanel;
 
     public delegate void StateChange();
     public static event StateChange OnGameOver;
@@ -70,6 +72,7 @@ public class GameplayManager : MonoBehaviour
         {
             Instance = this;
         }
+        StatManager = GetComponent<StatsManager>();
 
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -167,6 +170,14 @@ public class GameplayManager : MonoBehaviour
         //Debug.Log($"New Score {(int)FinalScore}");
     }
 
+    public void UpdateBoarKills() => StatManager.UpdateBoarKills();
+
+    public void UpdateBeeKills() => StatManager.UpdateBeeKills();
+
+    public void UpdateCoinsCollected() => StatManager.UpdateCoinsCollected();
+
+    public StatsData GetStatsData() => StatManager.GetStats();
+    private void UpdateDistanceTravelled(float  distanceTravelled) => StatManager.UpdateDistanceTravelled(distanceTravelled);
     public void UpdateBonusScore(float score)
     {
         bonusScore += score;
@@ -181,6 +192,8 @@ public class GameplayManager : MonoBehaviour
     public void CallEndGame()
     {
         CurrentState = GameState.GameOver;
+        GameOverPanel.SetActive(true);
+        UpdateDistanceTravelled(distanceScore - gameStartTime);
         Debug.Log("Game Over");
         OnGameOver();
     }

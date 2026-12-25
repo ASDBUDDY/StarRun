@@ -84,11 +84,17 @@ public class ObstacleBaseClass : MonoBehaviour
         {
             IsDead = true;
             if (ObstacleAnimator)
-            {
+                if (Type == ObstacleType.Flying)
+                    GameplayManager.Instance.UpdateBeeKills();
+                else if (Type == ObstacleType.Monster)
+                    GameplayManager.Instance.UpdateBoarKills();
+
+                else { }
+
                 PointsPopUpManager.Instance.SpawnPopUp(PointsWorth.ToString(), this.transform.position);
                 GameplayManager.Instance.UpdateBonusScore(PointsWorth);
                 ObstacleAnimator.SetTrigger(die);
-            }
+            
         }
     }
     public void OnTriggerEnter2D(Collider2D collision) 
@@ -98,6 +104,7 @@ public class ObstacleBaseClass : MonoBehaviour
             DestroyObstacle();
         }
     }
+
     public enum ObstacleType
     {
         Ground,
