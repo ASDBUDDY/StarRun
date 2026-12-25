@@ -192,11 +192,12 @@ public class GameplayManager : MonoBehaviour
     public void CallEndGame()
     {
         CurrentState = GameState.GameOver;
-        GameOverPanel.SetActive(true);
+        Invoke(nameof(ToggleGameOverPanel), 2f);
         UpdateDistanceTravelled(distanceScore - gameStartTime);
         Debug.Log("Game Over");
         OnGameOver();
     }
+    private void ToggleGameOverPanel() => GameOverPanel.SetActive(true);
 
     public void OnPauseCall(bool pause)
     {
