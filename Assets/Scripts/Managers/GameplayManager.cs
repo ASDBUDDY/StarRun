@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using UnityEditor.Animations;
+
 using UnityEngine;
 
 public class GameplayManager : MonoBehaviour
@@ -29,7 +29,7 @@ public class GameplayManager : MonoBehaviour
     [Header("Josh")]
     public PlayerAnimatorScript JoshCharacter;
     public GameObject JoshBG;
-    public AnimatorController JoshAnimatorUI;
+    public RuntimeAnimatorController JoshAnimatorUI;
 
     [Header("Shivali")]
     public PlayerAnimatorScript ShivaliCharacter;
